@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="920" viewBox="0 0 1600 920" role="img" aria-labelledby="title desc">
+  <title id="title">IDEF0 A-0 — Обработать поток входных строк DELAY</title>
+  <desc id="desc">Контекстная диаграмма с входом слева, управлением сверху, выходом справа и механизмами снизу.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth"><path d="M1,1 L11,6 L1,11 Z" fill="#243247"/></marker>
+    <style>
+      .bg{fill:#f7f9fc}.box{fill:#fff;stroke:#243247;stroke-width:3}.line{fill:none;stroke:#243247;stroke-width:3;marker-end:url(#arrow)}
+      .title{font:700 32px Arial,sans-serif;fill:#172337}.subtitle{font:400 18px Arial,sans-serif;fill:#536176}
+      .label{font:600 20px Arial,sans-serif;fill:#243247}.small{font:400 17px Arial,sans-serif;fill:#536176}
+      .boxhead{font:700 25px Arial,sans-serif;fill:#172337}.boxbody{font:400 19px Arial,sans-serif;fill:#39485e}
+      .node{font:700 18px Arial,sans-serif;fill:#536176}
+    </style>
+  </defs>
+  <rect class="bg" width="1600" height="920"/>
+  <text class="title" x="80" y="68">IDEF0 · Контекстная диаграмма A-0</text>
+  <text class="subtitle" x="80" y="105">Вариант C3 · Обработка входных строк DELAY</text>
+
+  <!-- Controls -->
+  <path class="line" d="M700 200 V340"/>
+  <text class="label" x="700" y="155" text-anchor="middle">Правило формата</text>
+  <text class="small" x="700" y="180" text-anchor="middle">DELAY;целое число</text>
+  <path class="line" d="M1000 200 V340"/>
+  <text class="label" x="1000" y="155" text-anchor="middle">Правило диапазона</text>
+  <text class="small" x="1000" y="180" text-anchor="middle">верхняя граница 500</text>
+
+  <!-- Input -->
+  <path class="line" d="M90 520 H570"/>
+  <text class="label" x="105" y="420">Вход</text>
+  <text class="small" x="105" y="448">Поток строк, например</text>
+  <text class="small" x="105" y="473">DELAY;500</text>
+
+  <!-- Main function -->
+  <rect class="box" x="570" y="340" width="500" height="250" rx="2"/>
+  <text class="node" x="595" y="372">A-0</text>
+  <text class="boxhead" x="820" y="425" text-anchor="middle">Обработать поток</text>
+  <text class="boxhead" x="820" y="458" text-anchor="middle">входных строк DELAY</text>
+  <text class="boxbody" x="820" y="510" text-anchor="middle">Прочитать, разобрать, проверить</text>
+  <text class="boxbody" x="820" y="540" text-anchor="middle">и вывести результат обработки</text>
+  <text class="node" x="1045" y="570" text-anchor="end">A-0</text>
+
+  <!-- Output -->
+  <path class="line" d="M1070 520 H1510"/>
+  <text class="label" x="1250" y="420" text-anchor="middle">Выход</text>
+  <text class="small" x="1250" y="448" text-anchor="middle">Ответ INPUT OK / INPUT ERR</text>
+
+  <!-- Mechanisms -->
+  <path class="line" d="M720 790 V590"/>
+  <path class="line" d="M1000 790 V590"/>
+  <text class="label" x="700" y="830" text-anchor="middle">Приложение C++17</text>
+  <text class="small" x="700" y="858" text-anchor="middle">чтение и обработка</text>
+  <text class="label" x="1000" y="830" text-anchor="middle">Оператор / терминал</text>
+  <text class="small" x="1000" y="858" text-anchor="middle">подача входа и просмотр вывода</text>
+
+  <text class="small" x="80" y="895">IDEF0: вход — преобразуемые данные; управление — правила; выход — результат; механизм — средство выполнения.</text>
+</svg>

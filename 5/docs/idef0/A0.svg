@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2100" height="1120" viewBox="0 0 2100 1120" role="img" aria-labelledby="title desc">
+  <title id="title">IDEF0 A0 — Декомпозиция обработки входных строк DELAY</title>
+  <desc id="desc">Четыре функции: чтение, разбор, проверка и регистрация результата. Внешние стрелки согласованы с A-0.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth"><path d="M1,1 L11,6 L1,11 Z" fill="#243247"/></marker>
+    <style>
+      .bg{fill:#f7f9fc}.box{fill:#fff;stroke:#243247;stroke-width:3}.line{fill:none;stroke:#243247;stroke-width:3;marker-end:url(#arrow)}
+      .dash{fill:none;stroke:#64748b;stroke-width:2.5;stroke-dasharray:9 7;marker-end:url(#arrow)}
+      .title{font:700 32px Arial,sans-serif;fill:#172337}.subtitle{font:400 18px Arial,sans-serif;fill:#536176}
+      .label{font:600 20px Arial,sans-serif;fill:#243247}.small{font:400 17px Arial,sans-serif;fill:#536176}
+      .boxhead{font:700 22px Arial,sans-serif;fill:#172337}.boxbody{font:400 17px Arial,sans-serif;fill:#39485e}
+      .node{font:700 17px Arial,sans-serif;fill:#536176}
+    </style>
+  </defs>
+  <rect class="bg" width="2100" height="1120"/>
+  <text class="title" x="80" y="68">IDEF0 · Декомпозиция A0</text>
+
+  <!-- Controls, inherited from A-0 -->
+  <text class="label" x="810" y="165" text-anchor="middle">Правило формата: DELAY;целое число</text>
+  <path class="line" d="M810 190 V420"/>
+  <text class="label" x="1260" y="165" text-anchor="middle">Правило диапазона: не более 500</text>
+  <path class="line" d="M1260 190 V420"/>
+
+  <!-- Input -->
+  <text class="label" x="72" y="505">Вход A-0</text>
+  <text class="small" x="72" y="534">Поток строк</text>
+  <path class="line" d="M70 610 H220"/>
+
+  <!-- Function boxes -->
+  <rect class="box" x="220" y="420" width="280" height="240"/>
+  <text class="node" x="235" y="449">A1</text>
+  <text class="boxhead" x="360" y="500" text-anchor="middle">Чтение</text>
+  <text class="boxbody" x="360" y="548" text-anchor="middle">Получить следующую</text>
+  <text class="boxbody" x="360" y="575" text-anchor="middle">строку из stdin</text>
+  <text class="node" x="475" y="640" text-anchor="end">A1</text>
+
+  <rect class="box" x="670" y="420" width="280" height="240"/>
+  <text class="node" x="685" y="449">A2</text>
+  <text class="boxhead" x="810" y="500" text-anchor="middle">Разбор</text>
+  <text class="boxbody" x="810" y="548" text-anchor="middle">Разделить строку по ';'</text>
+  <text class="boxbody" x="810" y="575" text-anchor="middle">выделить команду и значение</text>
+  <text class="node" x="925" y="640" text-anchor="end">A2</text>
+
+  <rect class="box" x="1120" y="420" width="280" height="240"/>
+  <text class="node" x="1135" y="449">A3</text>
+  <text class="boxhead" x="1260" y="500" text-anchor="middle">Проверка</text>
+  <text class="boxbody" x="1260" y="548" text-anchor="middle">Проверить команду, число</text>
+  <text class="boxbody" x="1260" y="575" text-anchor="middle">и верхнюю границу 500</text>
+  <text class="node" x="1375" y="640" text-anchor="end">A3</text>
+
+  <rect class="box" x="1570" y="420" width="280" height="240"/>
+  <text class="node" x="1585" y="449">A4</text>
+  <text class="boxhead" x="1710" y="500" text-anchor="middle">Регистрация</text>
+  <text class="boxbody" x="1710" y="548" text-anchor="middle">Вывести ответ INPUT</text>
+  <text class="boxbody" x="1710" y="575" text-anchor="middle">и итог LINES=N</text>
+  <text class="node" x="1825" y="640" text-anchor="end">A4</text>
+
+  <!-- Internal flows -->
+  <path class="line" d="M500 550 H670"/>
+  <text class="small" x="585" y="520" text-anchor="middle">Исходная строка</text>
+  <path class="line" d="M950 550 H1120"/>
+  <text class="small" x="1035" y="520" text-anchor="middle">Команда + значение</text>
+  <path class="line" d="M1400 550 H1570"/>
+  <text class="small" x="1485" y="520" text-anchor="middle">OK/FORMAT/RANGE</text>
+
+  <!-- Output -->
+  <path class="line" d="M1850 550 H2020"/>
+  <text class="label" x="1865" y="490">Выход A-0</text>
+  <text class="small" x="1865" y="515">Ответ и счётчик строк</text>
+
+  <!-- Mechanisms inherited from A-0 -->
+  <path class="line" d="M360 900 V660"/>
+  <path class="line" d="M810 900 V660"/>
+  <path class="line" d="M1260 900 V660"/>
+  <path class="line" d="M1710 900 V660"/>
+  <text class="label" x="1010" y="950" text-anchor="middle">Механизм A-0: консольное приложение C++17</text>
+  <text class="small" x="1010" y="980" text-anchor="middle">Оператор и терминал обеспечивают подачу входа и просмотр результата</text>
+  <path class="dash" d="M260 900 V660"/>
+  <path class="dash" d="M1810 900 V660"/>
+  <text class="small" x="80" y="1080">Сплошные стрелки снизу — приложение C++17; пунктирные — оператор и терминал. Внешние потоки согласованы с A-0.</text>
+</svg>
